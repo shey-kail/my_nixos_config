@@ -128,5 +128,15 @@
       url = "tarball+https://codeload.github.com/Devitek/artcraft-nixos/tar.gz/3e631a12d2426a629f61e0fc83ba5325ee1a2143";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # WowType:fcitx5 的拼音输入法(微信输入法风格:长句、容错、离线语音、实时翻译)。
+    # 上游自带 flake(提供 packages.wowtype / overlays.default),README 有 NixOS 一节。
+    # 走 codeload 直链避开 github: 的 302 超时;**钉 tag 而不是 release 分支**,
+    # 免得上游一提交就 narHash 不匹配(artcraft 踩过这个坑)。
+    # 升级:换掉版本号后 `nix flake lock`,或临时改成 .../tar.gz/release 跟最新。
+    wowtype = {
+      url = "tarball+https://codeload.github.com/Gloridust/WowType/tar.gz/v0.4.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 }

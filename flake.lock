@@ -704,7 +704,8 @@
         "plasma-manager": "plasma-manager",
         "pre-commit-hooks": "pre-commit-hooks",
         "printer-drivers": "printer-drivers",
-        "sdt-src": "sdt-src"
+        "sdt-src": "sdt-src",
+        "wowtype": "wowtype"
       }
     },
     "sdt-src": {
@@ -811,6 +812,23 @@
         "owner": "numtide",
         "repo": "treefmt-nix",
         "type": "github"
+      }
+    },
+    "wowtype": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794657193,
+        "narHash": "sha256-s+NTBle7Dp6w2dTHvR6RWb+jMH4l/h/G8+DIJAgK4lw=",
+        "type": "tarball",
+        "url": "https://codeload.github.com/Gloridust/WowType/tar.gz/v0.4.0"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://codeload.github.com/Gloridust/WowType/tar.gz/v0.4.0"
       }
     }
   },
