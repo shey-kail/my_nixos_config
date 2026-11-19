@@ -8,9 +8,6 @@
   ensureSectionInFile = import ../../../../../lib/ensure_config.nix {inherit lib pkgs;};
 in {
   home.packages = [
-    # Install Krohnkite package
-    pkgs.kdePackages.krohnkite
-
     pkgs.kdePackages.krdc
     pkgs.kdePackages.kdialog
 
