@@ -15,13 +15,6 @@
   # 本地手写 overlay:从 overlay/*.nix 自动 import
   localOverlays = map (f: import (toString overlayDir + "/${f}")) files;
 
-  # 浩辰CAD 2027:注入 deb 分片源(cadsoft flake 输入)后重新 callPackage
-  gstarOverlay = final: prev: let
-    gstarSrc = inputs.cadsoft;
-  in {
-    gstar-cad = prev.callPackage ../pkgs/gstar-cad {src = gstarSrc;};
-  };
-
   # 山东通三件套:各自注入对应 deb 源(sdt-src 目录里的三个 deb)
   sdtOverlay = final: prev: let
     sdt = inputs.sdt-src;
@@ -48,4 +41,4 @@
     inputs.openviking.overlays.default
   ];
 in
-  localOverlays ++ flakeOverlays ++ [gstarOverlay sdtOverlay]
+  localOverlays ++ flakeOverlays ++ [sdtOverlay]
