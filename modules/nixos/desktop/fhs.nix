@@ -109,7 +109,9 @@
 
       # Required
       glib
-      gtk2
+      # gtk2 已在上游标记为 broken(2.24.33 是最后一版,计划 NixOS 27.05 移除),
+      # 新 nixpkgs 下会直接拒绝求值;本机没有依赖 GTK2 的未打补丁程序,故去掉。
+      # 若将来确实需要:改用 gtk3,或在 nixpkgs.config.problems.handlers 里放行。
 
       # Inspired by steam
       # https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/st/steam/package.nix#L36-L85
@@ -170,7 +172,6 @@
       freeglut
       libjpeg
       libpng
-      libpng12
       libsamplerate
       libmikmod
       libtheora
