@@ -5,7 +5,7 @@ RightButton;NoModifier=org.kde.contextmenu
 [ActionPlugins][1]
 RightButton;NoModifier=org.kde.contextmenu
 
-[Containments][376]
+[Containments][349]
 ItemGeometries-1680x1050=
 ItemGeometriesHorizontal=
 activityId=b164aaff-8ebc-4069-bed4-589c943a2692
@@ -16,13 +16,13 @@ location=0
 plugin=org.kde.plasma.folder
 wallpaperplugin=org.kde.image
 
-[Containments][376][General]
-changedPositions={"desktop:/2026年合同统计表_完整.xlsx":["1680x1050","0","0"]}
-lastResolution=1680x1050
-positions={"1680x1050":["1","15","desktop:/考勤表模板_2026年10月.xlsx","0","3","desktop:/cn.wps.wps_365.wpp.desktop","0","12","desktop:/用印审批单.docx","0","8","desktop:/医院设备更新ppt.docx","0","7","desktop:/医院设备更新ppt.doc","0","6","desktop:/需求分析-直接粘贴版.docx","0","5","desktop:/cn.wps.wps_365.wps.desktop","0","11","desktop:/Brave浏览器","0","9","desktop:/2DFB302AC3C682CE5D3730571FD0CBDE.jpg","0","1","desktop:/2026年合同统计表_完整.xlsx","0","0","desktop:/cn.wps.wps_365.et.desktop","0","10","desktop:/可更改.psd","0","4","desktop:/考勤表模板_2026年10-11月.xlsx","0","2"]}
+[Containments][349][General]
+changedPositions={"desktop:/质检院补充.docx":["1280x800,1680x1050","2","3"]}
+lastResolution=1280x800
+positions={"1280x800":["4","11","desktop:/cn.wps.wps_365.wps.desktop","0","11","desktop:/质检院补充.docx","2","3","desktop:/考勤表模板_2026年10月.xlsx","0","3","desktop:/医院设备更新ppt.doc","0","5","desktop:/需求分析-直接粘贴版.docx","0","4","desktop:/cn.wps.wps_365.wpp.desktop","0","12","desktop:/用印审批单.docx","0","7","desktop:/考勤表模板_2026年10-11月.xlsx","0","2","desktop:/2026年合同统计表_完整.xlsx","0","0","desktop:/发言.docx","0","1","desktop:/Brave浏览器","0","9","desktop:/医院设备更新ppt.docx","0","6","desktop:/cn.wps.wps_365.et.desktop","0","10"],"1680x1050":["3","15","desktop:/cn.wps.wps_365.wps.desktop","0","11","desktop:/质检院补充.docx","2","3","desktop:/考勤表模板_2026年10月.xlsx","0","3","desktop:/医院设备更新ppt.doc","0","5","desktop:/需求分析-直接粘贴版.docx","0","4","desktop:/cn.wps.wps_365.wpp.desktop","0","12","desktop:/用印审批单.docx","0","7","desktop:/考勤表模板_2026年10-11月.xlsx","0","2","desktop:/2026年合同统计表_完整.xlsx","0","0","desktop:/发言.docx","0","1","desktop:/Brave浏览器","0","9","desktop:/医院设备更新ppt.docx","0","6","desktop:/cn.wps.wps_365.et.desktop","0","10"]}
 sortMode=-1
 
-[Containments][377]
+[Containments][350]
 ItemGeometries-1280x800=
 ItemGeometriesHorizontal=
 activityId=b164aaff-8ebc-4069-bed4-589c943a2692
@@ -33,7 +33,7 @@ location=0
 plugin=org.kde.plasma.folder
 wallpaperplugin=org.kde.image
 
-[Containments][378]
+[Containments][351]
 activityId=
 formfactor=2
 immutability=1
@@ -42,33 +42,39 @@ location=4
 plugin=org.kde.panel
 wallpaperplugin=org.kde.image
 
-[Containments][378][Applets][379]
+[Containments][351][Applets][352]
 immutability=1
 plugin=org.kde.plasma.panelspacer
 
-[Containments][378][Applets][380]
+[Containments][351][Applets][352][Configuration][General]
+expanding=true
+
+[Containments][351][Applets][353]
 immutability=1
 plugin=org.kde.windowsmodern.startmenu
 
-[Containments][378][Applets][380][Configuration][General]
+[Containments][351][Applets][353][Configuration][General]
 icon=start-here
 
-[Containments][378][Applets][381]
+[Containments][351][Applets][354]
 immutability=1
 plugin=org.kde.plasma.icontasks
 
-[Containments][378][Applets][381][Configuration][General]
+[Containments][351][Applets][354][Configuration][General]
 groupingStrategy=1
 launchers=
 showOnlyCurrentActivity=false
 showOnlyCurrentDesktop=false
 showOnlyCurrentScreen=false
 
-[Containments][378][Applets][382]
+[Containments][351][Applets][355]
 immutability=1
 plugin=org.kde.plasma.panelspacer
 
-[Containments][378][Applets][383]
+[Containments][351][Applets][355][Configuration][General]
+expanding=true
+
+[Containments][351][Applets][356]
 activityId=
 formfactor=0
 immutability=1
@@ -79,90 +85,90 @@ popupHeight=432
 popupWidth=432
 wallpaperplugin=org.kde.image
 
-[Containments][378][Applets][383][Applets][384]
+[Containments][351][Applets][356][Applets][357]
 immutability=1
 plugin=org.kde.kdeconnect
 
-[Containments][378][Applets][383][Applets][385]
+[Containments][351][Applets][356][Applets][358]
 immutability=1
 plugin=org.kde.plasma.manage-inputmethod
 
-[Containments][378][Applets][383][Applets][386]
+[Containments][351][Applets][356][Applets][359]
 immutability=1
 plugin=org.kde.plasma.cameraindicator
 
-[Containments][378][Applets][383][Applets][387]
+[Containments][351][Applets][356][Applets][360]
 immutability=1
 plugin=org.kde.plasma.devicenotifier
 
-[Containments][378][Applets][383][Applets][388]
+[Containments][351][Applets][356][Applets][361]
 immutability=1
 plugin=org.kde.plasma.notifications
 
-[Containments][378][Applets][383][Applets][389]
+[Containments][351][Applets][356][Applets][362]
 immutability=1
 plugin=org.kde.plasma.clipboard
 
-[Containments][378][Applets][383][Applets][390]
+[Containments][351][Applets][356][Applets][363]
 immutability=1
 plugin=org.kde.plasma.weather
 
-[Containments][378][Applets][383][Applets][391]
+[Containments][351][Applets][356][Applets][364]
 immutability=1
 plugin=org.kde.plasma.keyboardlayout
 
-[Containments][378][Applets][383][Applets][392]
+[Containments][351][Applets][356][Applets][365]
 immutability=1
 plugin=org.kde.plasma.printmanager
 
-[Containments][378][Applets][383][Applets][393]
+[Containments][351][Applets][356][Applets][366]
 immutability=1
 plugin=org.kde.plasma.keyboardindicator
 
-[Containments][378][Applets][383][Applets][394]
+[Containments][351][Applets][356][Applets][367]
 immutability=1
 plugin=org.kde.plasma.networkmanagement
 
-[Containments][378][Applets][383][Applets][395]
+[Containments][351][Applets][356][Applets][368]
 immutability=1
 plugin=org.kde.plasma.dwellclicker
 
-[Containments][378][Applets][383][Applets][396]
+[Containments][351][Applets][356][Applets][369]
 immutability=1
 plugin=org.kde.merkuro.contact.applet
 
-[Containments][378][Applets][383][Applets][397]
+[Containments][351][Applets][356][Applets][370]
 immutability=1
 plugin=org.kde.kscreen
 
-[Containments][378][Applets][383][Applets][398]
+[Containments][351][Applets][356][Applets][371]
 immutability=1
 plugin=org.kde.plasma.volume
 
-[Containments][378][Applets][383][Applets][398][Configuration][General]
+[Containments][351][Applets][356][Applets][371][Configuration][General]
 migrated=true
 
-[Containments][378][Applets][383][Applets][424]
+[Containments][351][Applets][356][Applets][397]
 immutability=1
 plugin=org.kde.plasma.battery
 
-[Containments][378][Applets][383][Applets][425]
+[Containments][351][Applets][356][Applets][398]
 immutability=1
 plugin=org.kde.plasma.brightness
 
-[Containments][378][Applets][383][General]
+[Containments][351][Applets][356][General]
 extraItems=org.kde.kdeconnect,org.kde.plasma.manage-inputmethod,org.kde.plasma.cameraindicator,org.kde.plasma.devicenotifier,org.kde.plasma.notifications,org.kde.plasma.mediacontroller,org.kde.plasma.clipboard,org.kde.kupapplet,org.kde.plasma.weather,org.kde.plasma.keyboardlayout,org.kde.plasma.printmanager,org.kde.plasma.keyboardindicator,org.kde.plasma.networkmanagement,org.kde.plasma.dwellclicker,org.kde.plasma.brightness,org.kde.merkuro.contact.applet,org.kde.kscreen,org.kde.plasma.volume,org.kde.plasma.battery
 knownItems=org.kde.kdeconnect,org.kde.plasma.manage-inputmethod,org.kde.plasma.cameraindicator,org.kde.plasma.devicenotifier,org.kde.plasma.notifications,org.kde.plasma.mediacontroller,org.kde.plasma.clipboard,org.kde.kupapplet,org.kde.plasma.weather,org.kde.plasma.keyboardlayout,org.kde.plasma.printmanager,org.kde.plasma.keyboardindicator,org.kde.plasma.networkmanagement,org.kde.plasma.dwellclicker,org.kde.plasma.brightness,org.kde.merkuro.contact.applet,org.kde.kscreen,org.kde.plasma.volume,org.kde.plasma.battery
 
-[Containments][378][Applets][399]
+[Containments][351][Applets][372]
 immutability=1
 plugin=org.kde.windowsmodern.digitalclock
 
-[Containments][378][Applets][399][Configuration]
-popupHeight=400
-popupWidth=560
+[Containments][351][Applets][372][Configuration]
+popupHeight=425
+popupWidth=320
 
-[Containments][378][Applets][399][Configuration][Appearance]
+[Containments][351][Applets][372][Configuration][Appearance]
 autoFontAndSize=true
 compactPadding=0.18
 dateDisplayFormat=2
@@ -171,17 +177,17 @@ showDate=true
 showSeconds=0
 use24hFormat=1
 
-[Containments][378][Applets][400]
+[Containments][351][Applets][373]
 immutability=1
 plugin=org.kde.windowsmodern.showdesktop
 
-[Containments][378][Applets][400][Configuration][General]
+[Containments][351][Applets][373][Configuration][General]
 size=6
 
-[Containments][378][General]
-AppletOrder=379;380;381;382;383;400;399
+[Containments][351][General]
+AppletOrder=352;353;354;355;356;372;373
 
-[Containments][401]
+[Containments][374]
 activityId=
 formfactor=2
 immutability=1
@@ -190,33 +196,39 @@ location=4
 plugin=org.kde.panel
 wallpaperplugin=org.kde.image
 
-[Containments][401][Applets][402]
+[Containments][374][Applets][375]
 immutability=1
 plugin=org.kde.plasma.panelspacer
 
-[Containments][401][Applets][403]
+[Containments][374][Applets][375][Configuration][General]
+expanding=true
+
+[Containments][374][Applets][376]
 immutability=1
 plugin=org.kde.windowsmodern.startmenu
 
-[Containments][401][Applets][403][Configuration][General]
+[Containments][374][Applets][376][Configuration][General]
 icon=start-here
 
-[Containments][401][Applets][404]
+[Containments][374][Applets][377]
 immutability=1
 plugin=org.kde.plasma.icontasks
 
-[Containments][401][Applets][404][Configuration][General]
+[Containments][374][Applets][377][Configuration][General]
 groupingStrategy=1
 launchers=
 showOnlyCurrentActivity=false
 showOnlyCurrentDesktop=false
 showOnlyCurrentScreen=false
 
-[Containments][401][Applets][405]
+[Containments][374][Applets][378]
 immutability=1
 plugin=org.kde.plasma.panelspacer
 
-[Containments][401][Applets][406]
+[Containments][374][Applets][378][Configuration][General]
+expanding=true
+
+[Containments][374][Applets][379]
 activityId=
 formfactor=0
 immutability=1
@@ -227,90 +239,90 @@ popupHeight=432
 popupWidth=432
 wallpaperplugin=org.kde.image
 
-[Containments][401][Applets][406][Applets][407]
+[Containments][374][Applets][379][Applets][380]
 immutability=1
 plugin=org.kde.kdeconnect
 
-[Containments][401][Applets][406][Applets][408]
+[Containments][374][Applets][379][Applets][381]
 immutability=1
 plugin=org.kde.plasma.manage-inputmethod
 
-[Containments][401][Applets][406][Applets][409]
+[Containments][374][Applets][379][Applets][382]
 immutability=1
 plugin=org.kde.plasma.cameraindicator
 
-[Containments][401][Applets][406][Applets][410]
+[Containments][374][Applets][379][Applets][383]
 immutability=1
 plugin=org.kde.plasma.devicenotifier
 
-[Containments][401][Applets][406][Applets][411]
+[Containments][374][Applets][379][Applets][384]
 immutability=1
 plugin=org.kde.plasma.notifications
 
-[Containments][401][Applets][406][Applets][412]
+[Containments][374][Applets][379][Applets][385]
 immutability=1
 plugin=org.kde.plasma.clipboard
 
-[Containments][401][Applets][406][Applets][413]
+[Containments][374][Applets][379][Applets][386]
 immutability=1
 plugin=org.kde.plasma.weather
 
-[Containments][401][Applets][406][Applets][414]
+[Containments][374][Applets][379][Applets][387]
 immutability=1
 plugin=org.kde.plasma.keyboardlayout
 
-[Containments][401][Applets][406][Applets][415]
+[Containments][374][Applets][379][Applets][388]
 immutability=1
 plugin=org.kde.plasma.printmanager
 
-[Containments][401][Applets][406][Applets][416]
+[Containments][374][Applets][379][Applets][389]
 immutability=1
 plugin=org.kde.plasma.keyboardindicator
 
-[Containments][401][Applets][406][Applets][417]
+[Containments][374][Applets][379][Applets][390]
 immutability=1
 plugin=org.kde.plasma.networkmanagement
 
-[Containments][401][Applets][406][Applets][418]
+[Containments][374][Applets][379][Applets][391]
 immutability=1
 plugin=org.kde.plasma.dwellclicker
 
-[Containments][401][Applets][406][Applets][419]
+[Containments][374][Applets][379][Applets][392]
 immutability=1
 plugin=org.kde.merkuro.contact.applet
 
-[Containments][401][Applets][406][Applets][420]
+[Containments][374][Applets][379][Applets][393]
 immutability=1
 plugin=org.kde.kscreen
 
-[Containments][401][Applets][406][Applets][421]
+[Containments][374][Applets][379][Applets][394]
 immutability=1
 plugin=org.kde.plasma.volume
 
-[Containments][401][Applets][406][Applets][421][Configuration][General]
+[Containments][374][Applets][379][Applets][394][Configuration][General]
 migrated=true
 
-[Containments][401][Applets][406][Applets][426]
+[Containments][374][Applets][379][Applets][399]
 immutability=1
 plugin=org.kde.plasma.battery
 
-[Containments][401][Applets][406][Applets][427]
+[Containments][374][Applets][379][Applets][400]
 immutability=1
 plugin=org.kde.plasma.brightness
 
-[Containments][401][Applets][406][General]
+[Containments][374][Applets][379][General]
 extraItems=org.kde.kdeconnect,org.kde.plasma.manage-inputmethod,org.kde.plasma.cameraindicator,org.kde.plasma.devicenotifier,org.kde.plasma.notifications,org.kde.plasma.mediacontroller,org.kde.plasma.clipboard,org.kde.kupapplet,org.kde.plasma.weather,org.kde.plasma.keyboardlayout,org.kde.plasma.printmanager,org.kde.plasma.keyboardindicator,org.kde.plasma.networkmanagement,org.kde.plasma.dwellclicker,org.kde.plasma.brightness,org.kde.merkuro.contact.applet,org.kde.kscreen,org.kde.plasma.volume,org.kde.plasma.battery
 knownItems=org.kde.kdeconnect,org.kde.plasma.manage-inputmethod,org.kde.plasma.cameraindicator,org.kde.plasma.devicenotifier,org.kde.plasma.notifications,org.kde.plasma.mediacontroller,org.kde.plasma.clipboard,org.kde.kupapplet,org.kde.plasma.weather,org.kde.plasma.keyboardlayout,org.kde.plasma.printmanager,org.kde.plasma.keyboardindicator,org.kde.plasma.networkmanagement,org.kde.plasma.dwellclicker,org.kde.plasma.brightness,org.kde.merkuro.contact.applet,org.kde.kscreen,org.kde.plasma.volume,org.kde.plasma.battery
 
-[Containments][401][Applets][422]
+[Containments][374][Applets][395]
 immutability=1
 plugin=org.kde.windowsmodern.digitalclock
 
-[Containments][401][Applets][422][Configuration]
-popupHeight=400
-popupWidth=560
+[Containments][374][Applets][395][Configuration]
+popupHeight=425
+popupWidth=320
 
-[Containments][401][Applets][422][Configuration][Appearance]
+[Containments][374][Applets][395][Configuration][Appearance]
 autoFontAndSize=true
 compactPadding=0.18
 dateDisplayFormat=2
@@ -319,16 +331,16 @@ showDate=true
 showSeconds=0
 use24hFormat=1
 
-[Containments][401][Applets][423]
+[Containments][374][Applets][396]
 immutability=1
 plugin=org.kde.windowsmodern.showdesktop
 
-[Containments][401][Applets][423][Configuration][General]
+[Containments][374][Applets][396][Configuration][General]
 size=6
 
-[Containments][401][General]
-AppletOrder=402;403;404;405;406;423;422
+[Containments][374][General]
+AppletOrder=375;376;377;378;379;395;396
 
 [ScreenMapping]
 itemsOnDisabledScreens=
-screenMapping=desktop:/Brave浏览器,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/2026年合同统计表_完整.xlsx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/可更改.psd,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/cn.wps.wps_365.et.desktop,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/考勤表模板_2026年10月.xlsx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/cn.wps.wps_365.wps.desktop,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/考勤表模板_2026年10-11月.xlsx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/用印审批单.docx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/医院设备更新ppt.doc,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/需求分析-直接粘贴版.docx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/医院设备更新ppt.docx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/2DFB302AC3C682CE5D3730571FD0CBDE.jpg,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/cn.wps.wps_365.wpp.desktop,0,b164aaff-8ebc-4069-bed4-589c943a2692
+screenMapping=desktop:/cn.wps.wps_365.et.desktop,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/2026年合同统计表_完整.xlsx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/Brave浏览器,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/发言.docx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/医院设备更新ppt.doc,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/cn.wps.wps_365.wpp.desktop,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/用印审批单.docx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/质检院补充.docx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/cn.wps.wps_365.wps.desktop,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/考勤表模板_2026年10月.xlsx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/需求分析-直接粘贴版.docx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/医院设备更新ppt.docx,0,b164aaff-8ebc-4069-bed4-589c943a2692,desktop:/考勤表模板_2026年10-11月.xlsx,0,b164aaff-8ebc-4069-bed4-589c943a2692
