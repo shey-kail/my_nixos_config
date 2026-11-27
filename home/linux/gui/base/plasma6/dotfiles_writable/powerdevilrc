@@ -6,3 +6,8 @@ PowerProfile=power-saver
 
 [AC][SuspendAndShutdown]
 AutoSuspendAction=0
+SleepButtonAction=64
+
+[Battery][SuspendAndShutdown]
+AutoSuspendAction=0
+SleepButtonAction=64
