@@ -24,16 +24,26 @@
     sdmeeting = prev.callPackage ../pkgs/sdmeeting {src = "${sdt}/sdmeeting.deb";};
   };
 
-  # openviking 的 ov-cli 构建修复(见下方 ovCliFix 注释)
-  ovCliFix = final: prev: let
+  # openviking 修的两个构建问题(输入的打包在新 nixpkgs 下缺系统库):
+  #   1) ov-cli:      zstd-sys 走 pkg-config 探测 libzstd → 需要 zstd
+  #   2) ragfs-python: 链接器报 cannot find -lsqlite3 → 需要 sqlite
+  # 该输入内部的 openviking 是它自己 mkPackages 里 callPackage 出来的,引用的是
+  # 它自己的 ov-cli / ragfs-python,不吃 final.*,所以要用 .override 显式替换。
+  openvikingFix = final: prev: let
     fixedOvCli = prev.ov-cli.overrideAttrs (old: {
       buildInputs = (old.buildInputs or []) ++ [final.zstd];
     });
+    # 注意:该输入的 overlay 只导出 openviking/ov-cli,ragfs-python 不在 pkgs 里,
+    # 只能从它自己的 packages 输出拿(它跟主 flake 共享同一个 nixpkgs ✓)
+    fixedRagfs = inputs.openviking.packages.${final.stdenv.hostPlatform.system}.ragfs-python.overrideAttrs (old: {
+      buildInputs = (old.buildInputs or []) ++ [final.sqlite];
+    });
   in {
     ov-cli = fixedOvCli;
-    # 主包是输入自己 mkPackages 里 callPackage 出来的,内部引用的是它自己的
-    # ov-cli,不吃 final.ov-cli,所以要显式把修好的传进去
-    openviking = prev.openviking.override {ov-cli = fixedOvCli;};
+    openviking = prev.openviking.override {
+      ov-cli = fixedOvCli;
+      ragfs-python = fixedRagfs;
+    };
   };
 
   # 第三方 flake overlay:在这里集中登记
@@ -53,4 +63,4 @@
     inputs.openviking.overlays.default
   ];
 in
-  localOverlays ++ flakeOverlays ++ [sdtOverlay ovCliFix]
+  localOverlays ++ flakeOverlays ++ [sdtOverlay openvikingFix]
