@@ -51,6 +51,10 @@ in {
 
   services.openviking = {
     enable = true;
+    # 模块的 package 默认值是 openviking 输入自己 packages 里的那份,不经过
+    # overlays 修补(新 nixpkgs 下会因缺 zstd / sqlite 构建失败)。显式指向
+    # 修好的 pkgs.openviking(见 overlays/default.nix 的 openvikingFix)。
+    package = pkgs.openviking;
     user = "shey";
     group = "users";
     port = 1933;
