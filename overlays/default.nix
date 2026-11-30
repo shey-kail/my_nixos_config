@@ -24,6 +24,18 @@
     sdmeeting = prev.callPackage ../pkgs/sdmeeting {src = "${sdt}/sdmeeting.deb";};
   };
 
+  # openviking 的 ov-cli 构建修复(见下方 ovCliFix 注释)
+  ovCliFix = final: prev: let
+    fixedOvCli = prev.ov-cli.overrideAttrs (old: {
+      buildInputs = (old.buildInputs or []) ++ [final.zstd];
+    });
+  in {
+    ov-cli = fixedOvCli;
+    # 主包是输入自己 mkPackages 里 callPackage 出来的,内部引用的是它自己的
+    # ov-cli,不吃 final.ov-cli,所以要显式把修好的传进去
+    openviking = prev.openviking.override {ov-cli = fixedOvCli;};
+  };
+
   # 第三方 flake overlay:在这里集中登记
   flakeOverlays = [
     # office-fonts:基于 chinese-fonts-overlay 的字体集(含全部上游字体
@@ -41,4 +53,4 @@
     inputs.openviking.overlays.default
   ];
 in
-  localOverlays ++ flakeOverlays ++ [sdtOverlay]
+  localOverlays ++ flakeOverlays ++ [sdtOverlay ovCliFix]
