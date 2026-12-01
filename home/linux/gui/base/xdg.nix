@@ -4,6 +4,7 @@
 #   https://www.freedesktop.org/wiki/Specifications/
 {
   config,
+  lib,
   pkgs,
   ...
 }: {
@@ -14,6 +15,16 @@
 
   #  xdg.configFile."mimeapps.list".force = true;
   xdg.configFile."mimeapps.list".force = false;
+
+  # mimeapps.list 用"复制"而不是软链(force=false),应用可以往里写关联。
+  # 当 home-manager 生成物变化时,它会先把现有文件备份成
+  # mimeapps.list.home-manager.backup;若该备份已存在,激活会直接失败:
+  #   Existing file '...mimeapps.list.home-manager.backup' would be clobbered
+  # 因此在链接前清掉陈旧备份(备份内容本就能从配置重建)。
+  home.activation.cleanupMimeappsBackup =
+    lib.hm.dag.entryBefore ["linkGeneration"] ''
+      run rm -f $HOME/.config/mimeapps.list.home-manager.backup
+    '';
   xdg = {
     enable = true;
 
