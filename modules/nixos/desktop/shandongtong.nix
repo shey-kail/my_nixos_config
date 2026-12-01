@@ -67,6 +67,13 @@ in {
       # 只在异常退出时重启
       Restart = "on-failure";
       RestartSec = "5s";
+      # agent 是 Qt 事件循环程序,不响应 SIGTERM:默认要等 90s 超时再 SIGKILL,
+      # 关机时白等一分半(实测 18:57:30 → 18:59:01 才 Failed with result 'timeout')。
+      # 停止时直接发 SIGKILL —— 对"停止"而言这是预期信号,systemd 记为正常停止,
+      # 不会像超时那样把 unit 标成 failed(否则 switch 重启该服务会再次 status 4)。
+      KillSignal = "SIGKILL";
+      # 兜底(正常不会走到)
+      TimeoutStopSec = "5s";
       # 原厂 unit 里没有额外沙箱约束,这里保持宽松以兼容其网络/设备操作
       PrivateTmp = false;
     };
@@ -96,6 +103,9 @@ in {
       ExecStart = "${atrust}/bin/aTrustAgentCore";
       Restart = "on-failure";
       RestartSec = "5s";
+      # 同上:同样不响应 SIGTERM,停止时直接 SIGKILL
+      KillSignal = "SIGKILL";
+      TimeoutStopSec = "5s";
       PrivateTmp = false;
     };
   };
