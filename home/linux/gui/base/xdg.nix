@@ -21,8 +21,11 @@
   # mimeapps.list.home-manager.backup;若该备份已存在,激活会直接失败:
   #   Existing file '...mimeapps.list.home-manager.backup' would be clobbered
   # 因此在链接前清掉陈旧备份(备份内容本就能从配置重建)。
+  # 注意必须挂在 checkLinkTargets 之前:home-manager 的激活顺序是
+  #   checkLinkTargets(检查会被覆盖的文件,发现冲突直接中止) → ... → linkGeneration
+  # 挂到 linkGeneration 之前太晚了,冲突会在 checkLinkTargets 阶段就中止。
   home.activation.cleanupMimeappsBackup =
-    lib.hm.dag.entryBefore ["linkGeneration"] ''
+    lib.hm.dag.entryBefore ["checkLinkTargets"] ''
       run rm -f $HOME/.config/mimeapps.list.home-manager.backup
     '';
   xdg = {
