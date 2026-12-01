@@ -64,7 +64,7 @@ home/
   base/                  # 跨平台(core、tui、gui、shells、editors)
   linux/                 # Linux 专用
 lib/                     # 工具函数:nixosSystem、scanPaths(自动扫描目录下的 .nix 与子目录)、attrs
-pkgs/                    # 自定义包(atrust/gstar-cad/sdmeeting/shandongtong 等 UOS deb 重打包)
+pkgs/                    # 自定义包(gstar-cad 等 UOS deb 重打包、dae 托盘等)
 overlays/                # nixpkgs 覆盖:自动扫描 ./overlay 下所有 .nix
 vars/default.nix         # username、userfullname、useremail、initialHashedPassword
 secrets/nixos.nix        # agenix secret 定义(指向 mysecrets 输入中的 .age 文件)
