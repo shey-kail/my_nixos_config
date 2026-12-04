@@ -118,8 +118,6 @@ routing {
     # 浏览器的进程直连 (浏览器使用proxy switchyomega)
     pname(msedge, firefox) -> direct
 
-    # tailscale的进程直连
-    pname(tailscaled) -> direct
 
     # git的进程直接忽略，让git自己走代理
     pname(git) -> direct

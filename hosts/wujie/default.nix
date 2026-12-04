@@ -31,7 +31,7 @@ in {
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    # Include tailscale and sunshine.
+    # 远程桌面相关(waypipe / moonlight-qt;sunshine 已注释)
     ./remote-desktop/default.nix
     # OpenViking 的 nixosModule 在 outputs/x86_64-linux/src/wujie.nix 里 import
     # (那里有 haumea 注入的 inputs;模块内引用 inputs 会导致 infinite recursion)

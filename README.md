@@ -115,7 +115,6 @@ scanPaths = path:
 
 ### `hosts/wujie/remote-desktop/`
 
-- `tailscale.nix`:`tailscale.service` + `tailscale-autoconnect.service`(oneshot,自动 `tailscale up`)
 - `sunshine.nix`:**整段被注释**(自建 game stream),保留供以后启用
 - `default.nix`:装 `waypipe`(Wayland 转发) + `moonlight-qt` 客户端
 

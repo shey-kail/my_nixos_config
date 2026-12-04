@@ -6,10 +6,9 @@
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   networking.firewall.enable = lib.mkDefault true;
-  # SSH only reachable from tailnet — drop the public-internet exposure that
-  # `services.openssh.openFirewall = true` would create. Tailscale's
-  # `interfaceName = "tailscale0"` is set in hosts/wujie/remote-desktop/tailscale.nix.
-  networking.firewall.trustedInterfaces = ["tailscale0"];
+  # Tailscale 已移除,原来"只从 tailnet 可达"的设定不再成立。
+  # 这里显式放行 22,保证局域网内仍能 SSH(不再依赖任何信任接口)。
+  networking.firewall.allowedTCPPorts = [22];
 
   # Enable the OpenSSH daemon.
   services.openssh = {
