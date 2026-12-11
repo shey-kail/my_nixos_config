@@ -257,6 +257,7 @@ NixOS 每次 `nixos-rebuild` 后,QEMU/OVMF 固件在 nix store 里的路径会�
 | `vm-backup` | 把 VM 文件(dqcow2 磁盘 + XML + NVRAM)rclone 同步到 123 云盘 WebDAV | **手动** |
 | `vm-restore` | VM 文件缺失时从 WebDAV 拉回并 `virsh define` | 开机自动(幂等) |
 | `rclone-webdav`(既有) | 自动挂载 123 云盘到 `~/Projects/webdav123` | 登录自动 |
+| `rclone-onedrive` | 自动挂载 OneDrive 到 `~/OneDrive`(token 在 `~/.config/rclone/onedrive.conf`) | 登录自动(配置存在时) |
 
 ### 日常操作
 
