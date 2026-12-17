@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   ###################################################################################
   #
   #  Virtualisation - Libvirt(QEMU/KVM) / Docker / LXD / WayDroid
@@ -21,7 +21,7 @@
     "kvm-amd"
   ];
 
-  users.extraGroups.libvirtd.members = ["shey"];
+  users.extraGroups.libvirtd.members = [ "shey" ];
 
   virtualisation = {
     # Usage: https://wiki.nixos.org/wiki/Waydroid
@@ -32,14 +32,14 @@
       # hanging this option to false may cause file permission issues for existing guests.
       # To fix these, manually change ownership of affected files in /var/lib/libvirt/qemu to qemu-libvirtd.
       qemu.runAsRoot = true;
-      qemu.vhostUserPackages = with pkgs; [virtiofsd];
+      qemu.vhostUserPackages = with pkgs; [ virtiofsd ];
     };
     spiceUSBRedirection.enable = true;
 
     # lxd.enable = true;
   };
   # To enable UEFI firmware support in Virt-Manager, Libvirt, Gnome-Boxes etc. add following snippet to your system configuration and apply it
-  systemd.tmpfiles.rules = ["L+ /var/lib/qemu/firmware - - - - ${pkgs.qemu}/share/qemu/firmware"];
+  systemd.tmpfiles.rules = [ "L+ /var/lib/qemu/firmware - - - - ${pkgs.qemu}/share/qemu/firmware" ];
 
   # can be used to manage non-local hosts as well
   programs.virt-manager.enable = true;
@@ -48,9 +48,9 @@
   # net-autostart 幂等持久化 autostart;net-start 确保当前已运行(已运行则报错,忽略)。
   systemd.services.libvirt-net-default = {
     description = "Start libvirt default network";
-    after = ["libvirtd.service"];
-    wants = ["libvirtd.service"];
-    wantedBy = ["multi-user.target"];
+    after = [ "libvirtd.service" ];
+    wants = [ "libvirtd.service" ];
+    wantedBy = [ "multi-user.target" ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
@@ -68,9 +68,9 @@
   # (NixOS 每次启动自动把最新固件 symlink 到这里)。
   systemd.services.libvirt-fix-efi-firmware = {
     description = "Rewrite VM domain definitions to use stable OVMF paths";
-    after = ["libvirtd.service"];
-    wants = ["libvirtd.service"];
-    wantedBy = ["multi-user.target"];
+    after = [ "libvirtd.service" ];
+    wants = [ "libvirtd.service" ];
+    wantedBy = [ "multi-user.target" ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
@@ -109,7 +109,7 @@
     };
   };
 
-  # KVM 虚拟机备份(手动触发):rclone copy 到 123 云盘 WebDAV
+  # KVM 虚拟机备份(手动触发):rclone copy 到  WebDAV
   #
   #   sudo systemctl start vm-backup        # 执行备份
   #   sudo systemctl status vm-backup       # 看结果
@@ -119,7 +119,7 @@
   #   - /var/lib/libvirt/images/win10.qcow2      VM 磁盘(~10G)
   #   - /var/lib/libvirt/qemu/win10.xml          VM 定义(固件已修稳定路径)
   #   - /var/lib/libvirt/qemu/nvram/win10_VARS.fd EFI 变量
-  # 目标:webdav_123:/webdav/wujie/vm-backup/
+  # 目标:onedrive:/webdav/wujie/vm-backup/
   # 说明:
   #   - 复用用户 rclone 配置(--config 指定),不复制配置
   #   - VM 在运行时会复制到不一致状态;备份前建议 virsh shutdown win10
@@ -133,9 +133,9 @@
     script = ''
       set -eu
       RCLONE=${pkgs.rclone}/bin/rclone
-      # 用户 rclone 配置路径(含 webdav_123 remote)
+      # 用户 rclone 配置路径(含 onedrive remote)
       RCLONE_CONFIG=/home/shey/.config/rclone/rclone.conf
-      DEST=webdav_123:/webdav/wujie/vm-backup
+      DEST=onedrive:/webdav/wujie/vm-backup
 
       # 逐个备份 VM 相关文件(目录结构还原:images/ qemu/ nvram/)
       $RCLONE copy --config "$RCLONE_CONFIG" \
@@ -155,14 +155,20 @@
   # 工作方式:
   #   - 开机(多用户)自动执行,after network-online + libvirtd
   #   - 检测 /var/lib/libvirt/images/win10.qcow2 是否存在
-  #     · 不存在 → 从 webdav_123:/webdav/wujie/vm-backup/ 拉回 images/ qemu/ nvram/,virsh define
+  #     · 不存在 → 从 onedrive:/webdav/wujie/vm-backup/ 拉回 images/ qemu/ nvram/,virsh define
   #     · 已存在 → 跳过(避免覆盖已有/正在用的 VM)
   #   - 手动执行: sudo systemctl start vm-restore
   systemd.services.vm-restore = {
     description = "Restore KVM VMs from WebDAV when missing (idempotent)";
-    after = ["network-online.target" "libvirtd.service"];
-    wants = ["network-online.target" "libvirtd.service"];
-    wantedBy = ["multi-user.target"];
+    after = [
+      "network-online.target"
+      "libvirtd.service"
+    ];
+    wants = [
+      "network-online.target"
+      "libvirtd.service"
+    ];
+    wantedBy = [ "multi-user.target" ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
@@ -172,7 +178,7 @@
       set -eu
       RCLONE=${pkgs.rclone}/bin/rclone
       RCLONE_CONFIG=/home/shey/.config/rclone/rclone.conf
-      SRC=webdav_123:/webdav/wujie/vm-backup
+      SRC=onedrive:/webdav/wujie/vm-backup
 
       # 已备份的 VM 磁盘文件名(将来新增 VM 时在这里补)
       RESTORE_DISKS="win10.qcow2"
