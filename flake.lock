@@ -97,26 +97,6 @@
         "type": "github"
       }
     },
-    "dms-plugin-registry": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795758876,
-        "narHash": "sha256-Q8zKu6soHGJ24bU9yLZV/XerrjHAK9CJkes65tndD/o=",
-        "owner": "AvengeMedia",
-        "repo": "dms-plugin-registry",
-        "rev": "5db63d5176456d5e86e4990bfae01da145f62cc1",
-        "type": "github"
-      },
-      "original": {
-        "owner": "AvengeMedia",
-        "repo": "dms-plugin-registry",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -413,11 +393,11 @@
     "mysecrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1789644334,
-        "narHash": "sha256-F/QIQ8cQW0ksPzA0Vag2S5zNl2hN7fHKSxSWHp3eRGU=",
+        "lastModified": 1797487065,
+        "narHash": "sha256-9bNb/UCFUxbUjU/ORstDPJ1JUBsuDXzRAkVILGhZq1o=",
         "ref": "refs/heads/main",
-        "rev": "bfb2a2d05096e40c7c79a2b02140109c26bb5b3c",
-        "revCount": 19,
+        "rev": "0baf15b3561459a1b93b713d365e63f244333c84",
+        "revCount": 20,
         "type": "git",
         "url": "ssh://git@codeberg.org/sheykail/mysecrets.git"
       },
@@ -672,7 +652,6 @@
       "inputs": {
         "agenix": "agenix",
         "artcraft": "artcraft",
-        "dms-plugin-registry": "dms-plugin-registry",
         "flake-utils": "flake-utils",
         "haumea": "haumea",
         "home-manager": "home-manager_2",
