@@ -72,12 +72,6 @@
       flake = false;
     };
 
-    # DankMaterialShell 插件注册表
-    dms-plugin-registry = {
-      url = "github:AvengeMedia/dms-plugin-registry";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # 中文字体集(基于 chinese-fonts-overlay,含仿宋_GB2312 / 楷体_GB2312 等公文国标字体)
     # gitee 远程 flake:提供 overlays.default(pkgs.foundertype-gpu-fonts / windows-fonts /
     # office-fonts 等)和 packages.<font> 选装
