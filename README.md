@@ -171,7 +171,7 @@ overlays/overlay/all-packages.nix (再扫一遍 pkgs/ 走 callPackage)
 - 当前解密的密钥:
   - `wujie_private` → `/etc/ssh/ssh_host_ed25519_key`
   - `shey_private` → `/home/shey/.ssh/id_rsa`
-  - `shey_rclone` → 种子 `/run/agenix/shey_rclone`,home activation 复制成可写文件 `~/.config/rclone/rclone.conf`(rclone 要回写刷新后的 OAuth token)
+  - `shey_rclone` → `~/.config/rclone/rclone.conf`
   - `subscriptions_main` / `subscriptions_backup` → dae 订阅(文件名仍在 mysecrets 的 `singbox/` 目录下,内容由 dae 消费)
 - `environment.etc."ssh/ssh_host_ed25519_key".source` 把解密结果再放到 `/etc/`
 
