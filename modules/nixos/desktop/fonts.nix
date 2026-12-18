@@ -3,7 +3,8 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   # ── ArtCraft 系(egui/wgpu)的字体修复 ─────────────────────────────────
   # (1) 中文豆腐块:上游只在硬编码的 FHS 路径里找 CJK 回退字体(crates/text/src/
   #     cjk.rs 的 font_files:/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
@@ -34,35 +35,38 @@
   # include conf.d),所以别名规则进不去沙箱——唯一的办法是让字体文件自己认这个名字:
   # 复制该字体,在 name 表里**追加**「方正小标宋简体」(nameID 1/4/16),字形不动。
   # 效果:同一份字形同时应答 FZXiaoBiaoSong-B05、方正小标宋_GBK、方正小标宋简体。
-  craftXiaoBiaoSongCompat = let
-    aliasScript = pkgs.writeText "fzxiaobiaosong-alias.py" ''
-      import sys
-      from fontTools.ttLib import TTFont
-      from fontTools.ttLib.tables._n_a_m_e import NameRecord
+  craftXiaoBiaoSongCompat =
+    let
+      aliasScript = pkgs.writeText "fzxiaobiaosong-alias.py" ''
+        import sys
+        from fontTools.ttLib import TTFont
+        from fontTools.ttLib.tables._n_a_m_e import NameRecord
 
-      src, dst = sys.argv[1], sys.argv[2]
-      font = TTFont(src)
-      name = font["name"]
-      for lang in (0x409, 0x804):
-          for nid in (1, 4, 16):
-              rec = NameRecord()
-              rec.nameID, rec.platformID, rec.platEncID, rec.langID = nid, 3, 1, lang
-              rec.string = "方正小标宋简体".encode("utf-16-be")
-              name.names.append(rec)
-      font["name"] = name
-      font.save(dst)
-    '';
-  in
-    pkgs.runCommand "fzxiaobiaosong-compat" {
-      nativeBuildInputs = [(pkgs.python3.withPackages (ps: [ps.fonttools]))];
-    } ''
-      mkdir -p $out/share/fonts/truetype/foundertype
-      python3 ${aliasScript} \
-        ${pkgs.foundertype-paid-fonts}/share/fonts/truetype/foundertype/FZXBSK.TTF \
-        $out/share/fonts/truetype/foundertype/FZXBSK-compat.ttf
-    '';
+        src, dst = sys.argv[1], sys.argv[2]
+        font = TTFont(src)
+        name = font["name"]
+        for lang in (0x409, 0x804):
+            for nid in (1, 4, 16):
+                rec = NameRecord()
+                rec.nameID, rec.platformID, rec.platEncID, rec.langID = nid, 3, 1, lang
+                rec.string = "方正小标宋简体".encode("utf-16-be")
+                name.names.append(rec)
+        font["name"] = name
+        font.save(dst)
+      '';
+    in
+    pkgs.runCommand "fzxiaobiaosong-compat"
+      {
+        nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.fonttools ])) ];
+      }
+      ''
+        mkdir -p $out/share/fonts/truetype/foundertype
+        python3 ${aliasScript} \
+          ${pkgs.foundertype-paid-fonts}/share/fonts/truetype/foundertype/FZXBSK.TTF \
+          $out/share/fonts/truetype/foundertype/FZXBSK-compat.ttf
+      '';
 
-  craftFhsFonts = pkgs.runCommand "artcraft-fonts" {} ''
+  craftFhsFonts = pkgs.runCommand "artcraft-fonts" { } ''
     # (2) 全部已安装字体:每个包的 share/fonts 单独链进来(各自子目录,避免同名冲突)
     mkdir -p $out/share/fonts
     for pkg in ${lib.concatStringsSep " " (map builtins.toString craftFontPackages)}; do
@@ -86,7 +90,8 @@
     linkFont ${winFonts}/malgun.ttf $out/truetype/droid/DroidSansFallbackFull.ttf
     linkFont ${winFonts}/malgun.ttf $out/truetype/nanum/NanumGothic.ttf
   '';
-in {
+in
+{
   # fontDir 必须保持开启:生成 /run/current-system/sw/share/X11/fonts,
   # nixpkgs 的 flatpak 补丁(fix-fonts-icons.patch)会把该目录 + 其指向的
   # /nix/store 字体绑进沙箱的 /run/host/fonts —— 这是 WPS 这类 Flatpak 应用
@@ -152,7 +157,7 @@ in {
         "JetBrainsMono Nerd Font"
         "Noto Color Emoji"
       ];
-      emoji = ["Noto Color Emoji"];
+      emoji = [ "Noto Color Emoji" ];
     };
   };
 
