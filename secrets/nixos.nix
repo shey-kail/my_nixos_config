@@ -92,10 +92,12 @@ in {
         }
         // user_readable;
 
+      # rclone 需要把刷新后的 OAuth token 回写进配置文件,所以不能直接 symlink 到
+      # /run/agenix(只读)。这里只留种子 /run/agenix/shey_rclone,由 home activation
+      # 复制成可写的 ~/.config/rclone/rclone.conf(见 home/linux/base/net_mount.nix)。
       "shey_rclone" =
         {
           file = "${mysecrets}/rclone/rclone.conf.age";
-          path = "/home/${myvars.username}/.config/rclone/rclone.conf";
         }
         // user_readable;
 

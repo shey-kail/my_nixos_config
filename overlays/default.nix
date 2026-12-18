@@ -15,9 +15,12 @@
   # 本地手写 overlay:从 overlay/*.nix 自动 import
   localOverlays = map (f: import (toString overlayDir + "/${f}")) files;
 
-  # openviking 修的两个构建问题(输入的打包在新 nixpkgs 下缺系统库):
+  # openviking 修的问题(输入的打包在新 nixpkgs 下):
   #   1) ov-cli:      zstd-sys 走 pkg-config 探测 libzstd → 需要 zstd
   #   2) ragfs-python: 链接器报 cannot find -lsqlite3 → 需要 sqlite
+  #   3) 运行时 mcp:   0.5.0 仍 import mcp.server.fastmcp,但 nixpkgs 的 mcp 已是
+  #                    2.3.0(FastMCP 改名 MCPServer),服务启动即 ImportError 循环重启
+  #                    → 该包自己的 Python 环境里把 mcp 钉回 1.x(mcp_1)
   # 该输入内部的 openviking 是它自己 mkPackages 里 callPackage 出来的,引用的是
   # 它自己的 ov-cli / ragfs-python,不吃 final.*,所以要用 .override 显式替换。
   openvikingFix = final: prev: let
@@ -29,11 +32,16 @@
     fixedRagfs = inputs.openviking.packages.${final.stdenv.hostPlatform.system}.ragfs-python.overrideAttrs (old: {
       buildInputs = (old.buildInputs or []) ++ [final.sqlite];
     });
+    # 只影响 openviking 的 Python 环境,不动全局 python3Packages
+    ovPython = final.python3Packages.overrideScope (_: super: {
+      mcp = super.mcp_1;
+    });
   in {
     ov-cli = fixedOvCli;
     openviking = prev.openviking.override {
       ov-cli = fixedOvCli;
       ragfs-python = fixedRagfs;
+      python3Packages = ovPython;
     };
   };
 

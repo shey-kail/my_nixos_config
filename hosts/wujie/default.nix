@@ -37,6 +37,11 @@ in {
     # (那里有 haumea 注入的 inputs;模块内引用 inputs 会导致 infinite recursion)
   ];
 
+  # 内核钉在 6.12 LTS:27.05 默认的 6.18.68 在这台 Rembrandt(Radeon 680M)上
+  # 会出 amdgpu DMCUB error + 每秒 Pageflip timed out,导致整个桌面冻死
+  # (升级前的 6.18.64 无此问题,见 2026-12-18 17:10 的日志)。等 6.18 系修好再删。
+  boot.kernelPackages = pkgs.linuxPackages_6_12;
+
   # OpenViking 服务:本地 127.0.0.1:1933,数据放 /var/lib/openviking
   # 说明:
   #   - 用 shey 用户跑,方便索引 ~/Codes 下的仓库(默认 openviking 用户受 ProtectHome 限制)

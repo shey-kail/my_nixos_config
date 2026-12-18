@@ -171,7 +171,7 @@ overlays/overlay/all-packages.nix (再扫一遍 pkgs/ 走 callPackage)
 - 当前解密的密钥:
   - `wujie_private` → `/etc/ssh/ssh_host_ed25519_key`
   - `shey_private` → `/home/shey/.ssh/id_rsa`
-  - `shey_rclone` → `~/.config/rclone/rclone.conf`
+  - `shey_rclone` → 种子 `/run/agenix/shey_rclone`,home activation 复制成可写文件 `~/.config/rclone/rclone.conf`(rclone 要回写刷新后的 OAuth token)
   - `subscriptions_main` / `subscriptions_backup` → dae 订阅(文件名仍在 mysecrets 的 `singbox/` 目录下,内容由 dae 消费)
 - `environment.etc."ssh/ssh_host_ed25519_key".source` 把解密结果再放到 `/etc/`
 
@@ -254,10 +254,9 @@ NixOS 每次 `nixos-rebuild` 后,QEMU/OVMF 固件在 nix store 里的路径会�
 | systemd 服务 | 作用 | 触发 |
 |---|---|---|
 | `libvirt-fix-efi-firmware` | 把 XML 里 nix store 固件路径统一切到稳定路径 `/run/libvirt/nix-ovmf/*` | 开机自动(幂等) |
-| `vm-backup` | 把 VM 文件(dqcow2 磁盘 + XML + NVRAM)rclone 同步到 123 云盘 WebDAV | **手动** |
-| `vm-restore` | VM 文件缺失时从 WebDAV 拉回并 `virsh define` | 开机自动(幂等) |
-| `rclone-webdav`(既有) | 自动挂载 123 云盘到 `~/Projects/webdav123` | 登录自动 |
-| `rclone-onedrive` | 自动挂载 OneDrive 到 `~/OneDrive`(token 在 `~/.config/rclone/onedrive.conf`) | 登录自动(配置存在时) |
+| `vm-backup` | 把 VM 文件(dqcow2 磁盘 + XML + NVRAM)rclone 同步到 OneDrive | **手动** |
+| `vm-restore` | VM 文件缺失时从 OneDrive 拉回并 `virsh define` | 开机自动(幂等) |
+| `rclone-onedrive` | 自动挂载 OneDrive 到 `~/Projects/OneDrive` | 登录自动 |
 
 ### 日常操作
 
@@ -265,18 +264,18 @@ NixOS 每次 `nixos-rebuild` 后,QEMU/OVMF 固件在 nix store 里的路径会�
 # 备份前先关机(运行中的 qcow2 备份不一致)
 sudo virsh shutdown win10
 
-# 手动备份到云盘(123pan,明文,增量同步)
+# 手动备份到云盘(OneDrive,明文,增量同步)
 sudo systemctl start vm-backup
 
 # 查看备份结果
 sudo systemctl status vm-backup
-rclone ls webdav_123:/webdav/wujie/vm-backup/images/
+rclone ls onedrive:/webdav/wujie/vm-backup/images/
 
 # 启动 VM
 sudo virsh start win10
 ```
 
-备份目标:`webdav_123:/webdav/wujie/vm-backup/`(123 云盘)
+备份目标:`onedrive:/webdav/wujie/vm-backup/`(OneDrive)
 备份内容:`images/win10.qcow2`(~10G)· `qemu/win10.xml` · `nvram/win10_VARS.fd`
 
 ### 新设备重装后自动还原(正常流程)
@@ -288,7 +287,7 @@ make rebuild     # 或 sudo nixos-rebuild switch --flake .#wujie
 
 rebuild 完成后,下面三件事自动发生,不需要手工:
 
-1. `rclone-webdav` 挂载云盘(需登录桌面会话;若调 `systemctl --user start rclone-webdav` 可提前)
+1. `rclone-onedrive` 挂载云盘(需登录桌面会话;若调 `systemctl --user start rclone-onedrive` 可提前)
 2. `vm-restore` 检测到 `/var/lib/libvirt/images/win10.qcow2` 不存在 → 从云盘拉回
    `qcow2 + XML + NVRAM`,并 `virsh define`
 3. `libvirt-fix-efi-firmware` 兜底修正固件路径
@@ -304,22 +303,22 @@ sudo virsh start win10
 如果 `vm-restore` 因网络/云盘故障没拉成,或想完全手动:
 
 ```bash
-# 1. 挂载云盘(等价于 rclone-webdav 服务)
-rclone mount webdav_123:/webdav/ ~/Projects/webdav123 --vfs-cache-mode full &
+# 1. 挂载云盘(等价于 rclone-onedrive 服务)
+rclone mount onedrive: ~/Projects/OneDrive --vfs-cache-mode full &
 #   或直接对 remote 路径操作(不挂载):
 RCLONE_CONFIG=/home/shey/.config/rclone/rclone.conf
 
 # 2. 确认云盘上有备份
-rclone --config $RCLONE_CONFIG ls webdav_123:/webdav/wujie/vm-backup/
+rclone --config $RCLONE_CONFIG ls onedrive:/webdav/wujie/vm-backup/
 
 # 3. 手动拉回文件
 sudo rclone --config $RCLONE_CONFIG copy \
-  webdav_123:/webdav/wujie/vm-backup/images/ /var/lib/libvirt/images/
+  onedrive:/webdav/wujie/vm-backup/images/ /var/lib/libvirt/images/
 sudo rclone --config $RCLONE_CONFIG copy \
-  webdav_123:/webdav/wujie/vm-backup/qemu/ /var/lib/libvirt/qemu/
+  onedrive:/webdav/wujie/vm-backup/qemu/ /var/lib/libvirt/qemu/
 sudo mkdir -p /var/lib/libvirt/qemu/nvram
 sudo rclone --config $RCLONE_CONFIG copy \
-  webdav_123:/webdav/wujie/vm-backup/nvram/ /var/lib/libvirt/qemu/nvram/
+  onedrive:/webdav/wujie/vm-backup/nvram/ /var/lib/libvirt/qemu/nvram/
 
 # 4. 重新定义域
 sudo virsh define /var/lib/libvirt/qemu/win10.xml
@@ -333,7 +332,7 @@ sudo virsh start win10
 
 ### 注意事项
 
-- 备份是**明文**(未加密),云盘账号即备份安全性,请保管好 123pan 凭据
+- 备份是**明文**(未加密),云盘账号即备份安全性,请保管好 OneDrive 凭据
 - 云盘容量充足(1.0P),10G 的 qcow2 不是问题
 - VM 运行时不要备份(会得到不一致快照)
 - 新增第二台 VM:在 `virtualisation.nix` 的 `vm-restore` 里把磁盘名加进 `RESTORE_DISKS`,并在 `vm-backup` 里补对应 copy 行
