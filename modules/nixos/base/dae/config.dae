@@ -1,41 +1,46 @@
-# dae 配置 —— 透明代理,出口走本机青云梯(127.0.0.1:7890)
-#
-# 原先 dae 自己吃原生订阅 + 分层节点组(主/副订阅、1x/倍率、区域排序)。
-# 现在改成:青云梯-极速版(qytapp-speed)在 FHS 沙箱里跑 ApexCore,mixed-port
-# = 7890(HTTP/SOCKS5);dae 只负责 eBPF 透明代理 + DNS + 分流,节点选择/规则
-# 交给青云梯内核(它的 mode=rule)。
-#
-# 要切回订阅节点:把下面 node{} 换成原来的 subscription{ main_sub / backup_sub },
-# group 恢复 subtag(main_sub)/subtag(backup_sub) 的分层 filter(见 git 历史)。
-# 注意 7890 必须在线:青云梯没启动时 dae 的这个唯一节点健康检查会失败。
-
 global {
     log_level: info
     # lan_interface: wlp2s0 # 按需开启
-    # 走本地 socks5 上游时交给域名: dae 嗅探出域名后把域名发给 7890,
-    # 青云梯内核(rule 模式)才能按域名分流;ip 模式会关闭嗅探。
-    dial_mode: domain
+    dial_mode: ip
     wan_interface: auto
 }
 
-# 本地节点:dae 直接连青云梯的 mixed-port,不再走远端订阅节点池
+# 定义出站代理,即本机的青云梯-极速版 mixed-port(HTTP/SOCKS5 共用)
 node {
     qytapp: 'socks5://127.0.0.1:7890'
 }
 
 group {
-    # 唯一出口:青云梯本地 7890
-    proxy {
+    qytapp {
         filter: name(qytapp)
         policy: fixed(0)
     }
 }
+
+## DNS 配置保持不变
+#dns {
+#  ipversion_prefer: 4
+#  upstream {
+#    alidns: 'udp://223.5.5.5:53'
+#    cfdns: 'tcp+udp://1.1.1.1:53'
+#  }
+#  routing {
+#    request {
+#      qname(geosite:cn) -> alidns
+#      fallback: cfdns
+#    }
+#  }
+#}
 
 # 分流规则
 routing {
     # --- 直连规则 ---
     # DNS/SSH 等相关进程强制直连
     pname(ssh, dnsmasq, dropbear) -> must_direct
+
+    # 增加将青云梯自身流量直连不通过 dae 的路由配置(避免回环):
+    # 客户端程序是 apex,内核是 ApexCore
+    pname(apex, ApexCore) -> must_direct
 
     # DNS 地址或域名，强制直连
     dip(8.8.8.8) -> must_direct
@@ -56,9 +61,6 @@ routing {
     # 中国域名，直连
     domain(geosite:cn) -> direct
 
-    # --- AI 服务:现在和通用出口一样都走青云梯 7890，规则保留方便以后换回分组 ---
-    domain(geosite:category-ai-!cn) -> proxy
-
     # 浏览器的进程直连 (浏览器使用proxy switchyomega)
     pname(msedge, firefox) -> direct
 
@@ -71,6 +73,6 @@ routing {
     l4proto(udp) && dport(443) -> block # 拦截 QUIC
 
     # --- 兜底规则 ---
-    # 未命中上面规则的，全部走通用出口(青云梯 7890)
-    fallback: proxy
+    # 未命中上面规则的，全部走青云梯代理
+    fallback: qytapp
 }
