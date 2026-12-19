@@ -1,5 +1,10 @@
-{ config, pkgs, lib, myvars, ... }:
-let
+{
+  config,
+  pkgs,
+  lib,
+  myvars,
+  ...
+}: let
   daeConfig = ./config.dae;
   daeBin = lib.getExe pkgs.dae;
 
@@ -153,6 +158,22 @@ in {
     configFile = daeConfig;
   };
 
+  # 修 dae 2.1.1 在 NixOS 默认 rp_filter=2 下的断流:
+  # systemd 自带 /etc/sysctl.d/50-default.conf 把
+  #   net.ipv4.conf.default.rp_filter = 2
+  #   net.ipv4.conf.*.rp_filter = 2
+  # 设成 2。dae 先在宿主 netns 创建 netkit 对 dae0/dae0peer(创建设备时继承
+  # default.rp_filter=2),再把 dae0peer 移进 daens;内核按
+  # max(conf.all, conf.dae0peer) 算有效值 → daens 里 rp_filter=2,重定向进
+  # tproxy 的流量被反向路径检查丢掉,表现为 pure SYN refused rewrite、DNS 上游
+  # i/o timeout、DNS ingress fast path failed 等;daemon 自己的节点健康检查和
+  # 直连不受影响。上游 issue #1194 的修复(PR #1195)还没进 2.1.1,这里从宿主侧
+  # 把默认值改成 0,新建 netkit 设备会继承 0。
+  boot.kernel.sysctl = {
+    "net.ipv4.conf.default.rp_filter" = 0;
+    "net.ipv4.conf.all.rp_filter" = 0;
+  };
+
   # 配置以 0600 复制到 /etc/dae/config.dae(见 installConfigScript 注释:
   # environment.etc 的 0444 软链会被 dae 以 "permissions are too open" 拒绝)。
   # 这里在 activation 阶段先放一份,dae 启动时(ExecStartPre)还会再刷一次。
@@ -172,15 +193,15 @@ in {
   # 订阅拉取(oneshot;不设 wantedBy,由 dae 启动前按需拉起)
   systemd.services.dae-sub-update = {
     description = "Fetch dae subscriptions (main + backup) from agenix secrets";
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
-    path = with pkgs; [ coreutils curl ];
+    after = ["network-online.target"];
+    wants = ["network-online.target"];
+    path = with pkgs; [coreutils curl];
     serviceConfig = {
       Type = "oneshot";
       User = "root";
       ExecStart = fetchScript;
       # 拉完让 dae 重新读取订阅(daemon 未运行时脚本自己退出 0)
-      ExecStartPost = [ reloadScript ];
+      ExecStartPost = [reloadScript];
     };
   };
 
@@ -200,16 +221,16 @@ in {
   systemd.services.dae = {
     # 服务保留但默认不自动启动;需要时手动 `sudo systemctl start dae`。
     # 覆盖 nixpkgs 的 wantedBy=[ "multi-user.target" ],必须用 mkForce。
-    wantedBy = lib.mkForce [ ];
+    wantedBy = lib.mkForce [];
     unitConfig = {
       Description = "dae Service";
     };
-    after = [ "dae-sub-update.service" ];
-    wants = [ "dae-sub-update.service" ];
+    after = ["dae-sub-update.service"];
+    wants = ["dae-sub-update.service"];
     serviceConfig = {
       # 不用 LoadCredential,直接用 /etc/dae/config.dae —— 这样 configDir 就是
       # /etc/dae,file:// 订阅(须与配置同目录)才能解析
-      LoadCredential = lib.mkForce [ ];
+      LoadCredential = lib.mkForce [];
       # 顺序:先按 0600 落配置(否则 dae 报 permissions too open),
       # 再校验配置,最后确保订阅文件存在
       ExecStartPre = lib.mkForce [
@@ -223,8 +244,8 @@ in {
         "${daeBin} run --disable-timestamp -c ${cfgDir}/config.dae"
       ];
       # 启停时在桌面(托盘)弹通知
-      ExecStartPost = [ "${notifyScript} start" ];
-      ExecStopPost = [ "${notifyScript} stop" ];
+      ExecStartPost = ["${notifyScript} start"];
+      ExecStopPost = ["${notifyScript} stop"];
     };
   };
 }
