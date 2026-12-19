@@ -1,3 +1,7 @@
+# 暂时注释:ArtCraft 套件及其字体修复(输入要从 GitHub 下载,字体依赖 windows-fonts
+# 的 Windows 11 ISO,太大太慢)。恢复时取消注释即可。
+{...}: {}
+/*
 {
   artcraft,
   lib,
@@ -38,13 +42,14 @@ in
     packages = withDbus;
     # 显式列出要装的应用(不写 apps 则默认装全部,
     apps = [
-      "cadcraft" # CAD
-      "filmcraft" # 视频剪辑
-      "gridcraft" # 表格
-      "pdfcraft" # PDF 工具
-      "photocraft" # 位图编辑
+      #"cadcraft" # CAD
+      #"filmcraft" # 视频剪辑
+      #"gridcraft" # 表格
+      #"pdfcraft" # PDF 工具
+      #"photocraft" # 位图编辑
       #      "deckcraft" # 演示文稿
       #      "wordcraft" # 文字处理
     ];
   };
 }
+*/
