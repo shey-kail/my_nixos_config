@@ -3,7 +3,8 @@
   lib,
   pkgs,
   ...
-}: let
+}:
+let
   # ── ArtCraft 系(egui/wgpu)的字体修复 ─────────────────────────────────
   # (1) 中文豆腐块:上游只在硬编码的 FHS 路径里找 CJK 回退字体(crates/text/src/
   #     cjk.rs 的 font_files:/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
@@ -14,12 +15,11 @@
   # (2) 字体列表太少:老版本应用(WordCraft 等)的字体库只靠目录扫描,不认
   #     fontconfig → 把系统里所有已安装字体(config.fonts.packages)一并暴露出来。
   # 这棵树由 tmpfiles 链到 /run/host/fonts(见下方说明,不要用 /usr/share/fonts)。
-  # 暂时注释：windows-fonts 要从微软下载完整的 Windows 11 ISO（数 GB，外网）
-  # winFonts = "${pkgs.windows-fonts}/share/fonts/truetype/microsoft";
+  winFonts = "${pkgs.windows-fonts}/share/fonts/truetype/microsoft";
+
   # WPS(Flatpak)的 runtime 自带、但本机系统没装的常用拉丁字体。只加进 ArtCraft
   # 的字体树,不动系统 fonts.packages(你要的是 enableDefaultPackages = false 的极简集)。
   # Caladea/Carlito 是 Cambria/Calibri 的度量兼容替身,Liberation 对应 Times/Arial/Courier。
-  /*
   craftExtraFonts = [
     pkgs.dejavu_fonts
     pkgs.liberation_ttf
@@ -28,44 +28,44 @@
     pkgs.carlito
   ];
   craftFontPackages = lib.unique (config.fonts.packages ++ craftExtraFonts);
-  */
+
   # 同事的公文模板里字体名写的是「方正小标宋简体」,而可用的开源/付费包里只有
   # GBK 版(家族名 方正小标宋_GBK / FZXiaoBiaoSong-B05)。Flatpak 沙箱内的
   # fontconfig 不读宿主配置(flatpak 不挂 /etc/fonts,runtime 的 fonts.conf 也只
   # include conf.d),所以别名规则进不去沙箱——唯一的办法是让字体文件自己认这个名字:
   # 复制该字体,在 name 表里**追加**「方正小标宋简体」(nameID 1/4/16),字形不动。
   # 效果:同一份字形同时应答 FZXiaoBiaoSong-B05、方正小标宋_GBK、方正小标宋简体。
-  craftXiaoBiaoSongCompat = let
-    aliasScript = pkgs.writeText "fzxiaobiaosong-alias.py" ''
-      import sys
-      from fontTools.ttLib import TTFont
-      from fontTools.ttLib.tables._n_a_m_e import NameRecord
+  craftXiaoBiaoSongCompat =
+    let
+      aliasScript = pkgs.writeText "fzxiaobiaosong-alias.py" ''
+        import sys
+        from fontTools.ttLib import TTFont
+        from fontTools.ttLib.tables._n_a_m_e import NameRecord
 
-      src, dst = sys.argv[1], sys.argv[2]
-      font = TTFont(src)
-      name = font["name"]
-      for lang in (0x409, 0x804):
-          for nid in (1, 4, 16):
-              rec = NameRecord()
-              rec.nameID, rec.platformID, rec.platEncID, rec.langID = nid, 3, 1, lang
-              rec.string = "方正小标宋简体".encode("utf-16-be")
-              name.names.append(rec)
-      font["name"] = name
-      font.save(dst)
-    '';
-  in
+        src, dst = sys.argv[1], sys.argv[2]
+        font = TTFont(src)
+        name = font["name"]
+        for lang in (0x409, 0x804):
+            for nid in (1, 4, 16):
+                rec = NameRecord()
+                rec.nameID, rec.platformID, rec.platEncID, rec.langID = nid, 3, 1, lang
+                rec.string = "方正小标宋简体".encode("utf-16-be")
+                name.names.append(rec)
+        font["name"] = name
+        font.save(dst)
+      '';
+    in
     pkgs.runCommand "fzxiaobiaosong-compat"
-    {
-      nativeBuildInputs = [(pkgs.python3.withPackages (ps: [ps.fonttools]))];
-    }
-    ''
-      mkdir -p $out/share/fonts/truetype/foundertype
-      python3 ${aliasScript} \
-        ${pkgs.foundertype-paid-fonts}/share/fonts/truetype/foundertype/FZXBSK.TTF \
-        $out/share/fonts/truetype/foundertype/FZXBSK-compat.ttf
-    '';
-  # 暂时注释 ArtCraft 字体树（依赖 windows-fonts → Windows 11 ISO，太大太慢）
-  /*
+      {
+        nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.fonttools ])) ];
+      }
+      ''
+        mkdir -p $out/share/fonts/truetype/foundertype
+        python3 ${aliasScript} \
+          ${pkgs.foundertype-paid-fonts}/share/fonts/truetype/foundertype/FZXBSK.TTF \
+          $out/share/fonts/truetype/foundertype/FZXBSK-compat.ttf
+      '';
+
   craftFhsFonts = pkgs.runCommand "artcraft-fonts" { } ''
     # (2) 全部已安装字体:每个包的 share/fonts 单独链进来(各自子目录,避免同名冲突)
     mkdir -p $out/share/fonts
@@ -90,8 +90,8 @@
     linkFont ${winFonts}/malgun.ttf $out/truetype/droid/DroidSansFallbackFull.ttf
     linkFont ${winFonts}/malgun.ttf $out/truetype/nanum/NanumGothic.ttf
   '';
-  */
-in {
+in
+{
   # fontDir 必须保持开启:生成 /run/current-system/sw/share/X11/fonts,
   # nixpkgs 的 flatpak 补丁(fix-fonts-icons.patch)会把该目录 + 其指向的
   # /nix/store 字体绑进沙箱的 /run/host/fonts —— 这是 WPS 这类 Flatpak 应用
@@ -121,8 +121,7 @@ in {
       harmonyos-sans-fonts
 
       # 微软字体(Windows 11 zh-CN ISO 全量)
-      # 暂时注释:下载完整 Windows 11 ISO,太大且外网很慢
-      # windows-fonts
+      windows-fonts
 
       # 公文国标字体(GB/T 9704-2012:仿宋_GB2312 / 楷体_GB2312)
       # 来自 office-fonts flake(基于 chinese-fonts-overlay,overlay 已注册进 pkgs)
@@ -158,7 +157,7 @@ in {
         "JetBrainsMono Nerd Font"
         "Noto Color Emoji"
       ];
-      emoji = ["Noto Color Emoji"];
+      emoji = [ "Noto Color Emoji" ];
     };
   };
 
@@ -170,8 +169,7 @@ in {
   # 第一行顺带清掉早先误建在 /usr/share/fonts 的链接。
   systemd.tmpfiles.rules = [
     "r /usr/share/fonts"
-    # 暂时注释:ArtCraft 字体树(依赖 windows-fonts)
-    # "L+ /run/host/fonts - - - - ${craftFhsFonts}"
+    "L+ /run/host/fonts - - - - ${craftFhsFonts}"
   ];
 
   # https://wiki.archlinux.org/title/KMSCON
