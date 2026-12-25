@@ -37,10 +37,16 @@ in {
     # (那里有 haumea 注入的 inputs;模块内引用 inputs 会导致 infinite recursion)
   ];
 
-  # 内核钉在 6.12 LTS:27.05 默认的 6.18.68 在这台 Rembrandt(Radeon 680M)上
-  # 会出 amdgpu DMCUB error + 每秒 Pageflip timed out,导致整个桌面冻死
-  # (升级前的 6.18.64 无此问题,见 2026-12-18 17:10 的日志)。等 6.18 系修好再删。
+  # 内核钉在 6.12 LTS。曾以为是 6.18.68 的回归,但 6.12.122 同样出现过
+  # amdgpu DMCUB error + Pageflip timed out 导致桌面冻死(2026-12-25 17:17),
+  # 根因是 PSR 挂死(drm/amd#4141),因此真正生效的是下面的 dcdebugmask。
+  # 暂保留 6.12 LTS,是否回到 6.18 以后再评估。
   boot.kernelPackages = pkgs.linuxPackages_6_12;
+
+  # 关闭 PSR(0x10 = DC_DISABLE_PSR),规避 amdgpu DMCUB 挂死。
+  # KDE Night Color 等色温渐变会触发 PSR 状态切换,进而导致 DMCUB hang。
+  # 代价是 eDP 面板不再自刷新,待机功耗略高。
+  boot.kernelParams = ["amdgpu.dcdebugmask=0x10"];
 
   # OpenViking 服务:本地 127.0.0.1:1933,数据放 /var/lib/openviking
   # 说明:
@@ -101,12 +107,9 @@ in {
 
   # 代理服务(dae)存在但默认不自动启动
   # 需要时手动启动:
-  #   sudo systemctl start dae-sub-update.service   # 先拉取订阅(daemon 未跑也能拉)
-  #   sudo systemctl start dae                      # dae:节点选择 + DNS + 流量分流
+  #   sudo systemctl start dae   # dae:上游固定为本机青云梯 127.0.0.1:7890,DNS + 流量分流
   # 若要开机自启:
   #   modules/nixos/base/dae/dae.nix:把 systemd.services.dae.wantedBy 改回 [ "multi-user.target" ]
-  # 订阅定时刷新(默认关):
-  #   sudo systemctl enable --now dae-sub-update.timer
 
   # kmscon 字体大小按本机分辨率调(wujie:2K / 2560×1440)。
   # 改这个值不需要动 modules/nixos/desktop/fonts.nix。
