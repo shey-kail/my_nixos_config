@@ -102,13 +102,11 @@ scanPaths = path:
 
 1. **imports**:`./netdev-mount.nix`(目前全注释)、`./hardware-configuration.nix`、`./remote-desktop/`
 2. **networking**:`hostName = "wujie"`,`networkmanager.enable = true`(KDE 状态栏需要 nmcli)
-3. **代理四件套开关**:
+3. **代理服务开关**:
    ```nix
    services.dae.enable = true;
-   services.netflow.enable = true;
-   services.netflow-ui.enable = true;
    ```
-   (dae 与其订阅更新服务默认都**不自动启动**,见 `hosts/wujie/default.nix` 顶部注释)
+   (dae 默认**不自动启动**,见 `hosts/wujie/default.nix` 顶部注释)
 4. `system.stateVersion = "24.11"`
 
 `hosts/wujie/home.nix`:仅配置 `programs.ssh`(`enableDefaultConfig = false` + `identitiesOnly = true`)。
@@ -120,19 +118,12 @@ scanPaths = path:
 
 ---
 
-## 六、代理服务(已合并到 dae)
+## 六、代理服务(dae)
 
-```
-   ┌─ dae-sub-update.service   (从 agenix 密钥拉取主/副订阅 → /etc/dae/*.sub)
-   └─ netflow.service / netflow-ui.service
-                       │
-               dae.service (after + wants 以上;自己选节点 + DNS + 分流)
-```
-
-- **订阅**:URL 存在 agenix(`subscriptions_main`/`subscriptions_backup`),由 `dae-sub-update.service` 写到 `/etc/dae/{main,backup}.sub`;`dae` 用原生 `subscription{}` 读取,并在 group 里用 `subtag()+name(regex:)+add_latency` 分层选节点(主订阅 > 副订阅、1x > 高倍率、新加坡 > 港澳台 > 日韩 > 欧美;AI 出口排除港澳台)。分层可用 `modules/nixos/base/dae/verify-filters.py` 校验
-- **dae**(唯一的代理出口):监听 12345/tcp,`configFile = ./config.dae`,自己吃订阅、选节点、做 DNS 解析与流量分流。原先的 sing-box 节点池 + subpipe 订阅转换已移除
-- **netflow**(青云梯客户端,`pkgs/netflow/`):自行打包,带 `module.nix`(服务) + `ui-module.nix`(Web UI) + `default.nix`(包) + `restore/v2board/`(订阅恢复脚本) + `ui/app.py`(Flask UI)
-- netflow 为可选上游;`dae` 是实际出口,dae 未启动时系统直连
+- **dae**(唯一的代理出口):监听 12345/tcp,`configFile = ./config.dae`,配置以 0600 落在 `/etc/dae/config.dae`;上游固定为本机青云梯 `socks5://127.0.0.1:7890`,只做 DNS 解析与流量分流
+- 不再使用订阅:`dae-sub-update.service`、订阅文件(`/etc/dae/*.sub`)与 agenix 订阅密钥均已移除
+- `git`、`ssh` 不再被 dae 放行直连,走兜底规则经青云梯代理;内网地址(`geoip:private`)与国内 IP/域名仍直连
+- dae 默认不自动启动,需要时 `sudo systemctl start dae`;dae 未启动时系统直连
 
 ---
 
@@ -172,7 +163,6 @@ overlays/overlay/all-packages.nix (再扫一遍 pkgs/ 走 callPackage)
   - `wujie_private` → `/etc/ssh/ssh_host_ed25519_key`
   - `shey_private` → `/home/shey/.ssh/id_rsa`
   - `shey_rclone` → `~/.config/rclone/rclone.conf`
-  - `subscriptions_main` / `subscriptions_backup` → dae 订阅(文件名仍在 mysecrets 的 `singbox/` 目录下,内容由 dae 消费)
 - `environment.etc."ssh/ssh_host_ed25519_key".source` 把解密结果再放到 `/etc/`
 
 ---
@@ -219,7 +209,7 @@ overlays/overlay/all-packages.nix (再扫一遍 pkgs/ 走 callPackage)
 | KDE Plasma                   | `modules/nixos/desktop/kde/` + `home/linux/gui/base/plasma6/`                   |
 | KDE 桌面主题 / Win11 外观     | `home/linux/gui/base/plasma6/themes/`(数据主题)+ `dotfiles_writable/`(~/.config 快照)+ `default.nix` 的 `ensure*` rsync 段 |
 | KVM 虚拟机(win10)            | `modules/nixos/base/virtualisation.nix`(固件自动修复 + vm-backup + vm-restore) |
-| 代理订阅 / 节点优先级        | `modules/nixos/base/dae/dae.nix` + `config.dae` + `verify-filters.py`            |
+| dae 上游 / 分流配置          | `modules/nixos/base/dae/dae.nix` + `config.dae`                                  |
 | dae 流量规则                 | `modules/nixos/base/dae/dae.nix` + `config.dae`                                 |
 | netflow 客户端               | `modules/nixos/base/netflow/default.nix` → `pkgs/netflow/`                      |
 | 新主机                       | `outputs/x86_64-linux/src/<name>.nix` + `hosts/<name>/` + `vars/networking.nix` |

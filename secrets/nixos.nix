@@ -99,18 +99,6 @@ in {
         }
         // user_readable;
 
-      "subscriptions_main" =
-        {
-          file = "${mysecrets}/singbox/subscriptions_main.age";
-        }
-        // high_security;
-
-      "subscriptions_backup" =
-        {
-          file = "${mysecrets}/singbox/subscriptions_backup.age";
-        }
-        // high_security;
-
       # 豆包 embedding API key(OpenViking 向量检索用;normal 模式 = 用户可读)
       "doubao_embedding_api" =
         {

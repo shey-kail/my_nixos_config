@@ -35,8 +35,9 @@ group {
 # 分流规则
 routing {
     # --- 直连规则 ---
-    # DNS/SSH 等相关进程强制直连
-    pname(ssh, dnsmasq, dropbear) -> must_direct
+    # DNS 等相关进程强制直连
+    # 注意:ssh 已从直连名单移除,git 的 ssh 传输也会走兜底规则经青云梯代理
+    pname(dnsmasq, dropbear) -> must_direct
 
     # 增加将青云梯自身流量直连不通过 dae 的路由配置(避免回环):
     # 客户端程序是 apex,内核是 ApexCore
@@ -63,9 +64,6 @@ routing {
 
     # 浏览器的进程直连 (浏览器使用proxy switchyomega)
     pname(msedge, firefox) -> direct
-
-    # git的进程直接忽略，让git自己走代理
-    pname(git) -> direct
 
     # --- 拦截规则 ---
     # 广告域名，拒绝
