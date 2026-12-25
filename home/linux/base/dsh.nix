@@ -12,7 +12,11 @@
   #   - dsh 启动时会写回 profile 目录(prepareProfile 生成 cordis.yml),
   #     所以 DSH_HOME 必须可写;这里直接用用户自己的 ~/.dsh。
   #   - 用户级服务,登录桌面后自动启动(依赖 default.target)。
-  #   - webserver 监听 0.0.0.0:3080(由 profile 的 cordis.patch.yml 配置)。
+  #   - 默认只监听 127.0.0.1:3080(不暴露到局域网)。
+  #   - 手机通过节点小宝(owjdxb)组网访问:本机虚拟 IP 100.66.1.2
+  #     (手机为 100.66.1.1),节点小宝会把虚拟 IP 上的连接转到本机服务。
+  #     把公告地址设为该虚拟 IP 并信任它,设置 → 远程连接才会显示二维码;
+  #     固定监听回环地址不会暴露给 Wi-Fi 网段。
   systemd.user.services.dsh-web = {
     Unit = {
       Description = "DeepSeek Harness Web (dsh --profile web)";
@@ -23,7 +27,7 @@
 
     Service = {
       Type = "simple";
-      ExecStart = "${pkgs.llm-agents.dsh}/bin/dsh --profile web";
+      ExecStart = "${pkgs.llm-agents.dsh}/bin/dsh --profile web --public-url http://100.66.1.2:3080/ --trusted-host 100.66.1.2:3080";
 
       Environment = [
         "DSH_HOME=/home/${myvars.username}/.dsh"
