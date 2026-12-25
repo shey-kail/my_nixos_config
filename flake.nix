@@ -83,7 +83,7 @@
     # AI 编码 agent 与开发工具集(numtide,每日自动更新,含 DeepSeek Harness dsh)
     # 走 codeload 直链:github.com/archive 的 302 跳转在本机网络下会超时
     llm-agents = {
-      url = "tarball+https://codeload.github.com/numtide/llm-agents.nix/tar.gz/8789d35418faa994adf0f46b2e76933cf41a5854";
+      url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

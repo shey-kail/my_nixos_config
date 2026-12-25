@@ -6,3 +6,4 @@ result/
 logs/
 .ssh
 .dsh-tools/
+.tmp-nix-cache/
